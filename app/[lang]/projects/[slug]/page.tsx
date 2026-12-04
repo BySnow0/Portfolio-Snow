@@ -9,6 +9,7 @@ import { ArrowUpRight, Github, ShieldCheck, Sparkles } from "lucide-react"
 import { getProjectBySlug, getVisibilityLabels, getVisibleProjects, projectSlugs } from "@/lib/projects"
 import { alternates, getDictionary, isLang } from "@/lib/i18n"
 import PortfolioMotion from "@/components/PortfolioMotion"
+import ProjectAmbience from "@/components/ProjectAmbience"
 
 type Params = { params: Promise<{ lang: string; slug: string }> }
 
@@ -42,12 +43,13 @@ export default async function ProjectDetailPage({ params }: Params) {
   const publicRepo = project.repoUrl && !project.privateRepo ? project.repoUrl : undefined
 
   return (
-    <main className="site-shell case-page">
+    <main className="site-shell case-page" data-project={project.slug}>
       <a className="skip-link" href="#project-content">{t.skip}</a>
       <PortfolioMotion />
+      <ProjectAmbience slug={project.slug} />
       <SubNav lang={lang} path={"/projects/" + slug} back={base} backLabel={dictionary.nav.allProjects} switchLabel={dictionary.nav.switchTo} />
       <section id="project-content" className="case-hero shell">
-        <div className="case-meta"><span>{project.category} / {project.year}</span><span className="visibility-badge" data-visibility={project.visibility}>{visibility[project.visibility]} · {project.status}</span></div>
+        <div className="case-meta"><span>{project.category} / {project.year}</span><span className="visibility-badge" data-visibility={project.visibility}>{visibility[project.visibility]}{project.status !== visibility[project.visibility] && <> · {project.status}</>}</span></div>
         <h1>{project.name}<em>.</em></h1>
         <p>{project.shortDescription}</p>
         <div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>

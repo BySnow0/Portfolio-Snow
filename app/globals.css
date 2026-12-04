@@ -929,3 +929,16 @@ html { scrollbar-color: #3a3a3a var(--background); scrollbar-width: thin; }
   .archive-image:hover img { transform: scale(1.03); }
   .next-project a:hover strong { translate: 12px 0; }
 }
+
+/* Project atmosphere: each case study keeps the portfolio's look, plus a quiet nod to its project. */
+.case-page { isolation: isolate; }
+.project-ambience { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+.case-page[data-project] { --project: var(--muted); }
+.case-page[data-project="snowtify"] { --project: #8fe3fb; }
+.case-page[data-project="staroptimizer"] { --project: #ffd68c; }
+.case-page[data-project="rez-bot"] { --project: #8c96ff; }
+.case-page[data-project="py-mini-systems"] { --project: #ffd43b; }
+.case-page[data-project="vibe"] { --project: #b89cff; }
+.case-page[data-project] .case-hero h1 em,
+.case-page[data-project] .contribution-grid .index,
+.case-page[data-project] .case-sections article > span { color: var(--project); transition: color .4s; }
