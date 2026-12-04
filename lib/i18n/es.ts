@@ -12,7 +12,7 @@ export const es: typeof en = {
   nav: {
     label: "Navegación principal",
     home: "Snow Dev, inicio",
-    links: { work: "Proyectos", services: "Servicios", process: "Proceso", capabilities: "Stack", about: "Sobre mí", contact: "Contacto" },
+    links: { work: "Proyectos", services: "Servicios", about: "Sobre mí", contact: "Contacto" },
     cta: "Pide presupuesto",
     open: "Abrir navegación",
     close: "Cerrar navegación",
@@ -30,15 +30,6 @@ export const es: typeof en = {
     secondary: "Ver proyectos",
     film: "Ver el vídeo",
     availableFrom: "Disponible para proyectos desde",
-  },
-  reel: {
-    caption: "Animación: Snow Dev diseña interfaces, desarrolla aplicaciones y conecta herramientas con automatizaciones.",
-    tags: ["Interfaces y páginas web", "Aplicaciones y herramientas", "Automatizaciones e integraciones"],
-    steps: ["Diseñar", "Desarrollar", "Conectar"],
-    nodes: ["Formulario", "Automatización", "Correo"],
-    toast: "Nueva propuesta recibida",
-    play: "Reproducir la animación",
-    pause: "Pausar la animación",
   },
   showreel: {
     aria: "Reproducir el vídeo de Snow Dev, 33 segundos, con sonido",
@@ -63,19 +54,7 @@ export const es: typeof en = {
     a: "Lo que hace Snow.",
     intro: "Cuatro tipos de trabajo, cada uno enlazado a un proyecto que lo demuestra. Pequeño y centrado, a propósito.",
     priceNote: "Precio cerrado tras ver el proyecto. Sin sorpresas.",
-  },
-  process: {
-    eyebrow: "Proceso",
-    a: "Cómo trabajo.",
-    b: "Cinco pasos claros.",
-    intro: "Desde el primer mensaje hasta el lanzamiento, siempre sabes qué viene después y cuánto cuesta.",
-  },
-  stack: {
-    eyebrow: "Capacidades",
-    a: "Con qué construyo.",
-    b: "Y hasta dónde llega.",
-    intro: "Agrupado por áreas, con un nivel honesto para cada herramienta y un proyecto que lo demuestra.",
-    levels: "Niveles",
+    stackLabel: "Tecnologías",
   },
   about: {
     eyebrow: "Sobre mí",
@@ -86,7 +65,7 @@ export const es: typeof en = {
     p1: "Soy Snow, el nombre con el que trabaja Angel, desarrollador en España. Snow Dev es mi marca independiente, no una agencia: diseño, desarrollo y cuido cada proyecto yo mismo, así que hablas directamente con quien escribe el código.",
     p2: "Me gusta llevar productos digitales desde la idea hasta algo que la gente usa, con mirada creativa para la interfaz. Pruebo tecnologías nuevas y uso IA abiertamente mientras las aprendo; cada proyecto indica dónde ha ayudado.",
     facts: [
-      { k: "Quién", v: "Snow / Angel · SnoW-099" },
+      { k: "Quién", v: "Snow / Angel · BySnow0" },
       { k: "Cómo trabajo", v: "Alcance pequeño. Pasos claros. Avances honestos." },
       { k: "Abierto a", v: "Proyectos de clientes y puestos de desarrollador junior" },
     ],

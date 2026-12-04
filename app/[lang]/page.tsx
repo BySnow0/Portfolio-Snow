@@ -1,25 +1,22 @@
 import type { CSSProperties } from "react"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowDown, ArrowUpRight, Code, FileText, Github, Globe, LayoutDashboard, LifeBuoy, MessageSquare, Play, Plus, Rocket, Sparkles, Workflow, type LucideIcon } from "lucide-react"
+import { ArrowDown, ArrowUpRight, Github, Globe, LayoutDashboard, Play, Plus, Sparkles, Workflow, type LucideIcon } from "lucide-react"
 import { getFeaturedProjects, getVisibilityLabels } from "@/lib/projects"
-import { availableFrom, contact, getCapabilityAreas, getLevelLabels, type Level } from "@/lib/profile"
+import { availableFrom, contact, getLevelLabels, levelOf, type Level } from "@/lib/profile"
 import { getServices } from "@/lib/services"
-import { getProcess } from "@/lib/process"
 import { getFaq } from "@/lib/faq"
 import { getDictionary, isLang, siteUrl } from "@/lib/i18n"
 import PortfolioMotion from "@/components/PortfolioMotion"
 import ProjectArtwork from "@/components/ProjectArtwork"
 import SiteHeader from "@/components/SiteHeader"
 import ContactForm from "@/components/ContactForm"
-import BuildReel from "@/components/BuildReel"
 import Showreel from "@/components/Showreel"
 import SnowDevMark from "@/components/SnowDevMark"
 import SectionTitle from "@/components/SectionTitle"
 import JsonLd from "@/components/JsonLd"
 
 const serviceIcons: Record<string, LucideIcon> = { web: Globe, apps: LayoutDashboard, automation: Workflow, creative: Sparkles }
-const processIcons: LucideIcon[] = [MessageSquare, FileText, Code, Rocket, LifeBuoy]
 const delay = (ms: number, name = "--enter-delay") => ({ [name]: ms + "ms" }) as CSSProperties
 const two = (n: number) => String(n).padStart(2, "0")
 
@@ -35,10 +32,8 @@ export default async function Portfolio({ params }: { params: Promise<{ lang: st
   const featured = getFeaturedProjects(lang)
   const visibility = getVisibilityLabels(lang)
   const services = getServices(lang)
-  const steps = getProcess(lang)
   const faq = getFaq(lang)
   const levels = getLevelLabels(lang)
-  const areas = getCapabilityAreas(lang)
   const home = "/" + lang
   const available = availableFrom?.[lang]
 
@@ -92,7 +87,6 @@ export default async function Portfolio({ params }: { params: Promise<{ lang: st
             {available && <p className="hero-footnote hero-status"><span className="live-dot" /> {t.hero.availableFrom} {available}</p>}
           </div>
         </div>
-        <BuildReel t={t.reel} />
       </section>
 
       <section id="work" className="work-section shell" aria-labelledby="work-title">
@@ -101,7 +95,6 @@ export default async function Portfolio({ params }: { params: Promise<{ lang: st
           <SectionTitle id="work-title" a={t.work.a} b={t.work.b} />
           <p>{t.work.intro}</p>
         </header>
-        <Showreel t={t.showreel} />
         <ol className="stack">
           {featured.map((project, index) => (
             <li id={"project-" + project.slug} className={"stack-card stack-card-" + project.slug} key={project.slug} style={{ "--i": index } as CSSProperties}>
@@ -128,6 +121,7 @@ export default async function Portfolio({ params }: { params: Promise<{ lang: st
             </li>
           ))}
         </ol>
+        <Showreel t={t.showreel} />
         <Link className="archive-link" href={home + "/projects"}>{t.work.archive} <ArrowUpRight aria-hidden="true" /></Link>
       </section>
 
@@ -147,63 +141,27 @@ export default async function Portfolio({ params }: { params: Promise<{ lang: st
                 {service.priceFrom && <p className="service-price">{service.priceFrom}</p>}
               </div>
               <div className="service-side">
-                <ul className="service-items">{service.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                <ul className="service-items" aria-label={t.services.stackLabel}>
+                  {service.stack.map((name) => <li key={name} data-level={levelOf(name)}>{name}<span className="sr-only"> ({levels[levelOf(name)]})</span></li>)}
+                </ul>
                 <div className="service-proof">
-                  <span>{service.scope}</span>
                   <div>{service.proof.map((proof) => <Link href={home + proof.href} key={proof.href}>{proof.label} <ArrowUpRight aria-hidden="true" /></Link>)}</div>
                 </div>
               </div>
             </li>
           ))}
         </ol>
-        <p className="price-note" data-reveal><span className="live-dot" aria-hidden="true" /> {t.services.priceNote}</p>
-      </section>
-
-      <section id="process" className="process-section shell" aria-labelledby="process-title">
-        <header className="section-heading" data-reveal>
-          <div><span className="eyebrow">03 — {t.process.eyebrow}</span></div>
-          <SectionTitle id="process-title" a={t.process.a} b={t.process.b} />
-          <p>{t.process.intro}</p>
-        </header>
-        <ol className="process-list">
-          {steps.map((step, index) => {
-            const Icon = processIcons[index] ?? Sparkles
-            return (
-              <li className="process-step" key={step.title} data-reveal>
-                <span className="process-top"><span className="index">{two(index + 1)}</span><Icon aria-hidden="true" /></span>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-                {step.time && <span className="process-time">{step.time}</span>}
-              </li>
-            )
-          })}
-        </ol>
-      </section>
-
-      <section id="capabilities" className="skills-section shell" aria-labelledby="capabilities-title">
-        <header className="skills-heading" data-reveal>
-          <div><span className="eyebrow">04 — {t.stack.eyebrow}</span></div>
-          <SectionTitle id="capabilities-title" a={t.stack.a} b={t.stack.b} />
-          <p>{t.stack.intro}</p>
-        </header>
-        <ul className="level-legend" aria-label={t.stack.levels}>
-          {(Object.keys(levels) as Level[]).map((level) => <li key={level} data-level={level}>{levels[level]}</li>)}
-        </ul>
-        <div className="skill-grid">
-          {areas.map((area, index) => (
-            <article className={"skill-card skill-card-" + area.id} key={area.id} data-reveal>
-              <div className="skill-card-top"><span className="index">{two(index + 1)}</span></div>
-              <h3>{area.title}</h3>
-              <ul className="skill-items">{area.items.map((item) => <li key={item.name} data-level={item.level}>{item.name}<span className="sr-only"> ({levels[item.level]})</span></li>)}</ul>
-              {area.evidence.length > 0 && <div className="skill-evidence">{area.evidence.map((proof) => <Link href={home + proof.href} key={proof.href}>{proof.label} <ArrowUpRight aria-hidden="true" /></Link>)}</div>}
-            </article>
-          ))}
+        <div className="services-foot" data-reveal>
+          <p className="price-note"><span className="live-dot" aria-hidden="true" /> {t.services.priceNote}</p>
+          <ul className="level-legend">
+            {(Object.keys(levels) as Level[]).map((level) => <li key={level} data-level={level}>{levels[level]}</li>)}
+          </ul>
         </div>
       </section>
 
       <section id="about" className="about-section shell" aria-labelledby="about-title">
         <div className="about-rail" data-reveal>
-          <span className="eyebrow">05 — {t.about.eyebrow}</span>
+          <span className="eyebrow">03 — {t.about.eyebrow}</span>
           <div className="about-id">
             <span className="about-avatar"><SnowDevMark size={120} /></span>
             <strong className="about-name">Snow</strong>
@@ -220,7 +178,7 @@ export default async function Portfolio({ params }: { params: Promise<{ lang: st
 
       <section id="faq" className="faq-section shell" aria-labelledby="faq-title">
         <header className="section-heading" data-reveal>
-          <div><span className="eyebrow">06 — {t.faq.eyebrow}</span></div>
+          <div><span className="eyebrow">04 — {t.faq.eyebrow}</span></div>
           <SectionTitle id="faq-title" a={t.faq.a} b={t.faq.b} />
           <p>{t.faq.intro}</p>
         </header>
@@ -236,7 +194,7 @@ export default async function Portfolio({ params }: { params: Promise<{ lang: st
 
       <section id="contact" className="contact-section" aria-labelledby="contact-title">
         <div className="shell">
-          <div className="contact-topline" data-reveal><span className="eyebrow">07 — {t.contact.eyebrow}</span><span>{t.contact.topline}</span></div>
+          <div className="contact-topline" data-reveal><span className="eyebrow">05 — {t.contact.eyebrow}</span><span>{t.contact.topline}</span></div>
           <SectionTitle id="contact-title" a={t.contact.a} b={t.contact.b} />
           <div className="contact-grid">
             <ContactForm lang={lang} t={t.contact.form} />
@@ -245,7 +203,7 @@ export default async function Portfolio({ params }: { params: Promise<{ lang: st
               <ul className="contact-checklist">{t.contact.checklist.map((item) => <li key={item}>{item}</li>)}</ul>
               <a className="contact-mail" href={"mailto:" + contact.email} data-umami-event="email-click"><span>{contact.email}</span><ArrowUpRight aria-hidden="true" /></a>
               <div className="contact-links">
-                <a href={contact.github} target="_blank" rel="noreferrer"><Github aria-hidden="true" /> GitHub · SnoW-099</a>
+                <a href={contact.github} target="_blank" rel="noreferrer"><Github aria-hidden="true" /> GitHub · BySnow0</a>
                 <a href={contact.x} target="_blank" rel="noreferrer">X · @Ryze517182</a>
               </div>
             </aside>

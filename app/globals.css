@@ -52,7 +52,7 @@ em { font-style: normal; }
 .brand-dot { margin-left: -9px; }
 .nav-links { display: flex; gap: 32px; color: var(--muted); font-size: .8125rem; }
 .nav-links a { display: inline-flex; align-items: center; justify-content: space-between; min-height: 44px; transition: color .2s; }
-.nav-links a:hover, [data-active-section="work"] [data-section="work"], [data-active-section="services"] [data-section="services"], [data-active-section="process"] [data-section="process"], [data-active-section="capabilities"] [data-section="capabilities"], [data-active-section="about"] [data-section="about"], [data-active-section="contact"] [data-section="contact"] { color: var(--foreground); }
+.nav-links a:hover, [data-active-section="work"] [data-section="work"], [data-active-section="services"] [data-section="services"], [data-active-section="about"] [data-section="about"], [data-active-section="contact"] [data-section="contact"] { color: var(--foreground); }
 .nav-contact { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: .8125rem; }
 .nav-contact svg { width: 16px; height: 16px; }
 .nav-toggle, .mobile-nav-arrow { display: none; }
@@ -760,7 +760,7 @@ html { scrollbar-color: #3a3a3a var(--background); scrollbar-width: thin; }
 @media (min-width: 56.01em) {
   .nav-links a { position: relative; }
   .nav-links a::before { content: ""; position: absolute; left: 50%; bottom: 6px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--foreground); transform: scale(0); transition: transform .35s var(--ease); }
-  [data-active-section="work"] [data-section="work"]::before, [data-active-section="services"] [data-section="services"]::before, [data-active-section="process"] [data-section="process"]::before, [data-active-section="capabilities"] [data-section="capabilities"]::before, [data-active-section="about"] [data-section="about"]::before, [data-active-section="contact"] [data-section="contact"]::before { transform: scale(1); }
+  [data-active-section="work"] [data-section="work"]::before, [data-active-section="services"] [data-section="services"]::before, [data-active-section="about"] [data-section="about"]::before, [data-active-section="contact"] [data-section="contact"]::before { transform: scale(1); }
 }
 
 /* Service rows: the number steps aside when the row is active. */
@@ -942,3 +942,12 @@ html { scrollbar-color: #3a3a3a var(--background); scrollbar-width: thin; }
 .case-page[data-project] .case-hero h1 em,
 .case-page[data-project] .contribution-grid .index,
 .case-page[data-project] .case-sections article > span { color: var(--project); transition: color .4s; }
+
+/* Services carry their own stack now: outlined pills, dashed while still learning. */
+.services-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.services-foot .price-note, .services-foot .level-legend { margin: 0; }
+:is(.service-items, .services-foot .level-legend) li[data-level] { padding: 5px 12px; border: 1px solid var(--line); background: transparent; color: var(--foreground); font-size: .8125rem; font-weight: 400; }
+:is(.service-items, .services-foot .level-legend) li[data-level="used"] { border-color: color-mix(in srgb, var(--foreground) 55%, transparent); }
+:is(.service-items, .services-foot .level-legend) li[data-level="learning"] { color: var(--muted); }
+@media (max-width: 40em) { .service-items { display: flex; } }
+.stack + .showreel { margin-top: clamp(40px, 5vw, 72px); }

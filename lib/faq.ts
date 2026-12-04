@@ -3,6 +3,10 @@ import { localize, type L, type Lang } from "@/lib/i18n"
 /** Frequent questions. Answers describe how Snow Dev really works: change them here if the way of working changes. */
 const faq: { q: L; a: L }[] = [
   {
+    q: { en: "How do you work?", es: "¿Cómo trabajas?" },
+    a: { en: "You tell me the idea and get a written proposal with a fixed price. I build it in visible steps so you can correct the course early, we check it together on phone and desktop, I put it online, and afterwards I'm still at the same email for fixes and questions.", es: "Me cuentas la idea y recibes una propuesta por escrito con precio cerrado. Lo construyo en pasos visibles para que puedas corregir el rumbo pronto, lo revisamos juntos en móvil y ordenador, lo publico, y después sigo en el mismo email para arreglos y dudas." },
+  },
+  {
     q: { en: "How long does a project take?", es: "¿Cuánto tarda un proyecto?" },
     a: { en: "It depends on the scope. Before starting, the proposal gives you a delivery date in writing, next to the price.", es: "Depende del alcance. Antes de empezar, la propuesta te da una fecha de entrega por escrito, junto al precio." },
   },

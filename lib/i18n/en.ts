@@ -10,7 +10,7 @@ export const en = {
   nav: {
     label: "Main navigation",
     home: "Snow Dev, home",
-    links: { work: "Work", services: "Services", process: "Process", capabilities: "Stack", about: "About", contact: "Contact" },
+    links: { work: "Work", services: "Services", about: "About", contact: "Contact" },
     cta: "Start a project",
     open: "Open navigation",
     close: "Close navigation",
@@ -28,15 +28,6 @@ export const en = {
     secondary: "Explore projects",
     film: "Watch the film",
     availableFrom: "Available for projects from",
-  },
-  reel: {
-    caption: "Animation: Snow Dev designs interfaces, develops applications and connects tools with automations.",
-    tags: ["Interfaces & websites", "Applications & tools", "Automations & integrations"],
-    steps: ["Design", "Develop", "Connect"],
-    nodes: ["Form", "Automation", "Inbox"],
-    toast: "New proposal received",
-    play: "Play animation",
-    pause: "Pause animation",
   },
   showreel: {
     aria: "Play the Snow Dev showreel, 33 seconds, with sound",
@@ -61,19 +52,7 @@ export const en = {
     a: "What Snow does.",
     intro: "Four kinds of work, each linked to a project that shows it. Small and focused, by design.",
     priceNote: "Fixed price once I've seen the project. No surprises.",
-  },
-  process: {
-    eyebrow: "Process",
-    a: "How I work.",
-    b: "Five clear steps.",
-    intro: "From the first message to the launch, you always know what comes next and what it costs.",
-  },
-  stack: {
-    eyebrow: "Capabilities",
-    a: "What I can build with.",
-    b: "And how far it goes.",
-    intro: "Grouped by area, with an honest level for each tool and a project that shows it.",
-    levels: "Levels",
+    stackLabel: "Technologies",
   },
   about: {
     eyebrow: "About",
@@ -84,7 +63,7 @@ export const en = {
     p1: "I'm Snow, the online name of Angel, a developer in Spain. Snow Dev is my independent brand, not an agency: I design, build and look after every project myself, so you talk directly to whoever writes the code.",
     p2: "I like taking digital products from idea to something people use, with a creative eye for the interface. I experiment with new technologies and use AI openly while I learn them; each project says where it helped.",
     facts: [
-      { k: "Who", v: "Snow / Angel · SnoW-099" },
+      { k: "Who", v: "Snow / Angel · BySnow0" },
       { k: "How I work", v: "Small scope. Clear steps. Honest progress." },
       { k: "Open to", v: "Client projects and junior developer roles" },
     ],

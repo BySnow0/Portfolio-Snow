@@ -89,3 +89,5 @@ const capabilityAreas: CapabilityAreaSource[] = [
 export const getLevelLabels = (lang: Lang) => localize(levelLabels, lang)
 export const getCapabilityAreas = (lang: Lang) => localize(capabilityAreas, lang)
 export const technologyNames = capabilityAreas.flatMap((area) => area.items.map((item) => item.name))
+const levelByName = new Map(capabilityAreas.flatMap((area) => area.items.map((item) => [item.name, item.level] as const)))
+export const levelOf = (name: string): Level => levelByName.get(name) ?? "learning"
