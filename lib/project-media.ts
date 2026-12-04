@@ -8,12 +8,12 @@ export type ProjectMedia = { src: string; title: string; caption: string; kind: 
 /** Optional screenshots. A shot only appears when its file exists in public/projects/<slug>/ (see docs/CAPTURAS.md). */
 const shots: Record<string, { file: string; title: L; caption: L }[]> = {
   staroptimizer: [
-    { file: "review", title: { en: "Before a change", es: "Antes de un cambio" }, caption: { en: "The action review screen, showing the setting and its explanation.", es: "La pantalla de revisión de una acción, con el ajuste y su explicación." } },
-    { file: "restore", title: { en: "The recovery workflow", es: "El flujo de recuperación" }, caption: { en: "The supported change history and restore controls.", es: "El historial de cambios compatibles y los controles para restaurarlos." } },
+    { file: "review", title: { en: "Before a change", es: "Antes de un cambio" }, caption: { en: "Profiles and individual settings, each explained and saved to History before anything is applied.", es: "Perfiles y ajustes sueltos, cada uno explicado y guardado en el Historial antes de aplicar nada." } },
+    { file: "restore", title: { en: "The recovery workflow", es: "El flujo de recuperación" }, caption: { en: "Every applied change with its original value, and one button to put it back.", es: "Cada cambio aplicado con su valor original, y un botón para volver atrás." } },
   ],
   snowtify: [
-    { file: "doctor", title: { en: "Diagnosing a problem", es: "Diagnosticar un problema" }, caption: { en: "The diagnostic command and its actual output.", es: "El comando de diagnóstico y su salida real." } },
-    { file: "repair", title: { en: "The repair workflow", es: "El flujo de reparación" }, caption: { en: "The repair command or update panel in use.", es: "El comando de reparación o el panel de actualizaciones en uso." } },
+    { file: "doctor", title: { en: "Diagnosing a problem", es: "Diagnosticar un problema" }, caption: { en: "snowtify doctor checks Spotify, the backup, theme and apps without changing anything.", es: "snowtify doctor revisa Spotify, la copia de seguridad, el tema y las apps sin cambiar nada." } },
+    { file: "cli", title: { en: "The redesigned CLI", es: "La CLI rediseñada" }, caption: { en: "Commands grouped by what you want to do, with a detail page for the complex ones.", es: "Los comandos agrupados según lo que quieres hacer, con una página de detalle para los complejos." } },
   ],
   portfolio: [
     { file: "mobile", title: { en: "On a smaller screen", es: "En una pantalla pequeña" }, caption: { en: "The mobile layout and navigation.", es: "El diseño y la navegación en móvil." } },
