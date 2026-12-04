@@ -30,11 +30,11 @@ export const en = {
     availableFrom: "Available for projects from",
   },
   showreel: {
-    aria: "Play the Snow Dev showreel, 33 seconds, with sound",
+    aria: "Play the Snow Dev showreel, 21 seconds, with sound",
     watch: "Watch the film",
-    meta: "33 s · with sound",
-    fallback: "Your browser cannot play this video. It is a 33-second film about Snow Dev's projects.",
-    caption: "A 33-second film showing Snowtify, StarOptimizer, Rez Bot, Vibe, Python Mini Systems and this website.",
+    meta: "21 s · with sound",
+    fallback: "Your browser cannot play this video. It is a 21-second film about Snow Dev's projects.",
+    caption: "A 21-second film showing Snowtify, StarOptimizer, Rez Bot, Vibe and Python Mini Systems.",
   },
   work: {
     eyebrow: "Work",

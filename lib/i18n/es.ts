@@ -32,11 +32,11 @@ export const es: typeof en = {
     availableFrom: "Disponible para proyectos desde",
   },
   showreel: {
-    aria: "Reproducir el vídeo de Snow Dev, 33 segundos, con sonido",
+    aria: "Reproducir el vídeo de Snow Dev, 21 segundos, con sonido",
     watch: "Ver el vídeo",
-    meta: "33 s · con sonido",
-    fallback: "Tu navegador no puede reproducir este vídeo. Es una pieza de 33 segundos sobre los proyectos de Snow Dev.",
-    caption: "Un vídeo de 33 segundos que muestra Snowtify, StarOptimizer, Rez Bot, Vibe, Python Mini Systems y esta web.",
+    meta: "21 s · con sonido",
+    fallback: "Tu navegador no puede reproducir este vídeo. Es una pieza de 21 segundos sobre los proyectos de Snow Dev.",
+    caption: "Un vídeo de 21 segundos que muestra Snowtify, StarOptimizer, Rez Bot, Vibe y Python Mini Systems.",
   },
   work: {
     eyebrow: "Proyectos",
