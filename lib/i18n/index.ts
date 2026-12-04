@@ -3,7 +3,7 @@ import { es } from "./es"
 
 export const langs = ["en", "es"] as const
 export type Lang = (typeof langs)[number]
-export const siteUrl = "https://portfolio-snow.netlify.app"
+export const siteUrl = "https://snowdev.me"
 
 /** A text written once in both languages, next to each other, in the data files of lib/. */
 export type L<T = string> = { en: T; es: T }

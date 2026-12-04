@@ -25,7 +25,7 @@ export default async function Image({ params }: { params: Promise<{ lang: string
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 28, borderTop: "1px solid #2a2a2a", fontSize: 30 }}>
           <span style={{ fontWeight: 600, letterSpacing: -1 }}>Snow Dev.</span>
-          <span style={{ color: "#a3a3a3", fontSize: 24 }}>portfolio-snow.netlify.app</span>
+          <span style={{ color: "#a3a3a3", fontSize: 24 }}>snowdev.me</span>
         </div>
       </div>
     ),

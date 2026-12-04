@@ -3,7 +3,7 @@ import { localize, type L, type Lang } from "@/lib/i18n"
 /** Public contact details, used by the pages and by the structured data. */
 export const contact = {
   email: "ryze0950@gmail.com",
-  github: "https://github.com/SnoW-099",
+  github: "https://github.com/BySnow0",
   x: "https://x.com/Ryze517182",
 }
 
