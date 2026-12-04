@@ -1,0 +1,20 @@
+# Snow Dev
+
+> Snow Dev is an independent developer based in Spain who builds websites, web applications and automations for small businesses, plus open-source tools. Projects are quoted at a fixed price once the scope is clear. Site available in English (/en) and Spanish (/es).
+
+## Services
+- Websites and landing pages for small businesses
+- Web applications and internal dashboards
+- Automations, bots and small desktop tools
+
+## Selected projects
+- [Snowtify](https://snowdev.me/en/projects/snowtify): open-source fork of Spicetify that customizes the Spotify desktop app and repairs itself after every Spotify update, with in-app updates. Go, JavaScript. Source: https://github.com/BySnow0/snowtify — site: https://snowtify.netlify.app/
+- [Rez Bot](https://snowdev.me/en/projects/rez-bot): Python Discord bot with economy commands and persistent balances.
+- [StarOptimizer](https://snowdev.me/en/projects/staroptimizer): Windows desktop app (in development) for local diagnostics and reversible settings.
+- [This portfolio](https://snowdev.me/en/projects/portfolio): Next.js site, bilingual, responsive.
+
+## Links
+- [Home](https://snowdev.me/en)
+- [All projects](https://snowdev.me/en/projects)
+- [Inicio en español](https://snowdev.me/es)
+- [GitHub](https://github.com/BySnow0)
